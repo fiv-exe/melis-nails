@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melis Nails — Nagelstudio in Bregenz</title>
+  <meta name="description" content="Melis Nails – Dein Nagelstudio in Bregenz. Maniküre, Gelnägel, Nail Art und mehr. Jetzt Termin buchen!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset & Variables ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blush: #e8c4c4;
+      --rose: #d4a0a0;
+      --rose-gold: #c5937a;
+      --champagne: #f5ebe0;
+      --cream: #faf7f2;
+      --ivory: #fffdf9;
+      --charcoal: #2c2c2c;
+      --soft-black: #1a1a1a;
+      --warm-gray: #8a7e7e;
+      --light-gray: #c9bfb8;
+      --gold: #c9a96e;
+      --gold-light: #e2cc8f;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Jost', sans-serif;
+
+      --section-pad: clamp(80px, 12vw, 160px);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 300;
+      color: var(--charcoal);
+      background: var(--ivory);
+      overflow-x: hidden;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 3px; }
+
+    /* ─── Selection ─── */
+    ::selection { background: var(--blush); color: var(--soft-black); }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav.scrolled {
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 16px 48px;
+      box-shadow: 0 1px 0 rgba(200, 180, 170, 0.2);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--soft-black);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-logo span {
+      color: var(--rose-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--charcoal);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--rose-gold);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--charcoal);
+      margin: 6px 0;
+      transition: all 0.3s ease;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--ivory) 0%, var(--champagne) 40%, var(--blush) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 147, 122, 0.12) 0%, transparent 70%);
+      animation: float 12s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -15%;
+      width: 50vw;
+      height: 50vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 160, 160, 0.1) 0%, transparent 70%);
+      animation: float 15s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -40px) scale(1.05); }
+    }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 0 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: var(--rose-gold);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .hero-badge::before,
+    .hero-badge::after {
+      content: '✦';
+      margin: 0 12px;
+      font-size: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--soft-black);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--soft-black);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      padding: 18px 44px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--rose-gold);
+      transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .hero-cta:hover::before { left: 0; }
+    .hero-cta span { position: relative; z-index: 1; }
+    .hero-cta svg { position: relative; z-index: 1; transition: transform 0.3s ease; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--light-gray);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: var(--light-gray);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--rose-gold);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { top: -100%; }
+      50% { top: 100%; }
+      100% { top: 100%; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Section Utilities ─── */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--rose-gold);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--soft-black);
+      margin-bottom: 24px;
+    }
+
+    .section-heading em { font-style: italic; color: var(--rose-gold); }
+
+    .section-text {
+      font-size: 0.95rem;
+      color: var(--warm-gray);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--blush);
+      margin: 24px 0;
+    }
+
+    /* ─── Reveal Animation ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Services / Leistungen ─── */
+    .services {
+      padding: var(--section-pad) 48px;
+      background: var(--ivory);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .services-header .section-text {
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--cream);
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: var(--champagne); }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-icon { transform: scale(1.15); }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--soft-black);
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--warm-gray);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .service-price {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--rose-gold);
+      font-weight: 500;
+    }
+
+    /* ─── About / Über Uns ─── */
+    .about {
+      padding: var(--section-pad) 48px;
+      background: var(--champagne);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '"';
+      font-family: var(--font-display);
+      font-size: 20rem;
+      color: rgba(197, 147, 122, 0.06);
+      position: absolute;
+      top: -40px;
+      right: 60px;
+      line-height: 1;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-image {
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .about-image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .about-values {
+      display: flex;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .about-value {
+      flex: 1;
+    }
+
+    .about-value h4 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--rose-gold);
+      margin-bottom: 4px;
+    }
+
+    .about-value p {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--warm-gray);
+    }
+
+    /* ─── Gallery ─── */
+    .gallery {
+      padding: var(--section-pad) 48px;
+      background: var(--ivory);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.5);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-item:hover .gallery-thumb { transform: scale(1.08); }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 26, 26, 0);
+      transition: background 0.5s ease;
+    }
+
+    .gallery-item:hover::after {
+      background: rgba(26, 26, 26, 0.15);
+    }
+
+    .g1 { background: linear-gradient(135deg, #e8c4c4, #d4a0a0); }
+    .g2 { background: linear-gradient(135deg, #d4a0a0, #c5937a); }
+    .g3 { background: linear-gradient(135deg, #c5937a, #c9a96e); }
+    .g4 { background: linear-gradient(135deg, #f5ebe0, #e8c4c4); }
+    .g5 { background: linear-gradient(135deg, #c9a96e, #e2cc8f); }
+
+    /* ─── Testimonial Band ─── */
+    .testimonial {
+      padding: 80px 48px;
+      background: var(--soft-black);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(197, 147, 122, 0.08) 0%, transparent 70%);
+    }
+
+    .testimonial blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--champagne);
+      max-width: 700px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial cite {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--rose-gold);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── Booking CTA ─── */
+    .booking {
+      padding: var(--section-pad) 48px;
+      background: linear-gradient(160deg, var(--champagne) 0%, var(--blush) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80vw;
+      height: 80vw;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 147, 122, 0.15);
+    }
+
+    .booking-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .booking .section-heading {
+      margin-bottom: 16px;
+    }
+
+    .booking .section-text {
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .btn-book {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--soft-black);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      padding: 20px 52px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-book::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--rose-gold);
+      transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .btn-book:hover::before { left: 0; }
+    .btn-book span { position: relative; z-index: 1; }
+
+    /* ─── Contact / Kontakt ─── */
+    .contact {
+      padding: var(--section-pad) 48px;
+      background: var(--ivory);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--soft-black);
+      margin-bottom: 4px;
+    }
+
+    .contact-info p {
+      font-size: 0.9rem;
+      color: var(--warm-gray);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-text h4 {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--rose-gold);
+      margin-bottom: 4px;
+    }
+
+    .contact-detail-text p {
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      margin-bottom: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px 0;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--light-gray);
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-bottom-color: var(--rose-gold);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--light-gray);
+      font-weight: 300;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn-submit {
+      align-self: flex-start;
+      background: var(--soft-black);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      padding: 18px 44px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-submit::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--rose-gold);
+      transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .btn-submit:hover::before { left: 0; }
+    .btn-submit span { position: relative; z-index: 1; }
+
+    /* ─── Footer ─── */
+    footer {
+      padding: 48px;
+      background: var(--soft-black);
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    .footer-logo span { color: var(--rose-gold); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--warm-gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover { color: var(--rose-gold); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:first-child { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--ivory);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 28px;
+        transition: right 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: -8px 0 40px rgba(0,0,0,0.08);
+      }
+
+      .nav-links.open { right: 0; }
+
+      .menu-toggle { display: block; z-index: 1001; }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .menu-toggle.active span:nth-child(2) { opacity: 0; }
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      .services { padding: var(--section-pad) 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+
+      .about { padding: var(--section-pad) 24px; }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-image { max-height: 400px; }
+
+      .gallery { padding: var(--section-pad) 24px; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+
+      .contact { padding: var(--section-pad) 24px; }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .booking { padding: var(--section-pad) 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+      .about-values { flex-direction: column; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Melis <span>Nails</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#termin" style="color: var(--rose-gold);">Termin buchen</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">Nagelstudio in Bregenz</span>
+      <h1>Schönheit<br>liegt im <em>Detail</em></h1>
+      <p class="hero-sub">Dein Moment der Pflege und Eleganz. Perfekte Nägel, die deinen Stil unterstreichen — mit Liebe zum Detail.</p>
+      <a href="#termin" class="hero-cta">
+        <span>Termin vereinbaren</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Leistungen -->
+  <section class="services" id="leistungen">
+    <div class="services-header reveal">
+      <p class="section-label">Leistungen</p>
+      <h2 class="section-heading">Unsere <em>Treatments</em></h2>
+      <p class="section-text">Jede Behandlung wird mit höchster Sorgfalt und erstklassigen Produkten durchgeführt — für ein Ergebnis, das begeistert.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">✦</span>
+        <h3>Maniküre</h3>
+        <p>Klassische und apparative Maniküre für gepflegte Hände und perfekt geformte Nägel.</p>
+        <span class="service-price">ab 35 €</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">❖</span>
+        <h3>Gelnägel</h3>
+        <p>Natürlich aussehende Gelverstärkung oder glamouröse Verlängerung — ganz nach deinem Wunsch.</p>
+        <span class="service-price">ab 55 €</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">◈</span>
+        <h3>Nail Art</h3>
+        <p>Individuelle Designs, von dezent bis extravagant. Jeder Nagel wird zum kleinen Kunstwerk.</p>
+        <span class="service-price">ab 10 €</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">✧</span>
+        <h3>Shellac</h3>
+        <p>Langanhaltende Farbe mit brillantem Glanz — bis zu drei Wochen perfekte Nägel.</p>
+        <span class="service-price">ab 40 €</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">♡</span>
+        <h3>Nagelpflege</h3>
+        <p>Verwöhnende Pflege mit hochwertigen Ölen und Cremes für gesunde, schöne Nägel.</p>
+        <span class="service-price">ab 25 €</span>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">◇</span>
+        <h3>Auffüllen</h3>
+        <p>Regelmäßiges Auffüllen für einen dauerhaft gepflegten und frischen Look deiner Nägel.</p>
+        <span class="service-price">ab 45 €</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Über uns -->
+  <section class="about" id="ueber-uns">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <div class="about-image-placeholder">MN</div>
+      </div>
+      <div class="about-text reveal">
+        <p class="section-label">Über uns</p>
+        <h2 class="section-heading">Wo Eleganz<br>auf <em>Handwerk</em> trifft</h2>
+        <div class="divider"></div>
+        <p class="section-text">
+          Melis Nails steht für Qualität, Leidenschaft und persönliche Beratung. In unserem Studio in Bregenz erwartet dich eine entspannte Atmosphäre, in der wir uns ganz deinen Wünschen widmen.
+          <br><br>
+          Mit jahrelanger Erfahrung und einem Auge für aktuelle Trends schaffen wir Nageldesigns, die so einzigartig sind wie du selbst.
+        </p>
+        <div class="about-values">
+          <div class="about-value">
+            <h4>500+</h4>
+            <p>Zufriedene Kundinnen</p>
+          </div>
+          <div class="about-value">
+            <h4>5+</h4>
+            <p>Jahre Erfahrung</p>
+          </div>
+          <div class="about-value">
+            <h4>100%</h4>
+            <p>Leidenschaft</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section class="gallery" id="galerie">
+    <div class="gallery-header reveal">
+      <p class="section-label">Galerie</p>
+      <h2 class="section-heading">Unsere <em>Arbeiten</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1 reveal">
+        <div class="gallery-thumb">Nail Art</div>
+      </div>
+      <div class="gallery-item g2 reveal">
+        <div class="gallery-thumb">Gel</div>
+      </div>
+      <div class="gallery-item g3 reveal">
+        <div class="gallery-thumb">Shellac</div>
+      </div>
+      <div class="gallery-item g4 reveal">
+        <div class="gallery-thumb">French</div>
+      </div>
+      <div class="gallery-item g5 reveal">
+        <div class="gallery-thumb">Design</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="testimonial">
+    <div class="reveal">
+      <blockquote>„Die besten Nägel in ganz Vorarlberg. Melis versteht genau, was man sich vorstellt — und macht es noch besser."</blockquote>
+      <cite>— Anna K., Stammkundin</cite>
+    </div>
+  </section>
+
+  <!-- Termin buchen -->
+  <section class="booking" id="termin">
+    <div class="booking-content reveal">
+      <p class="section-label">Bereit für deine Verwandlung?</p>
+      <h2 class="section-heading">Jetzt <em>Termin</em> buchen</h2>
+      <p class="section-text">Vereinbare ganz einfach deinen Wunschtermin — telefonisch, per WhatsApp oder direkt über unser Kontaktformular.</p>
+      <a href="#kontakt" class="btn-book">
+        <span>Termin anfragen</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="contact" id="kontakt">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p class="section-label">Kontakt</p>
+        <h2 class="section-heading">Schreib <em>uns</em></h2>
+        <div class="divider"></div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <h4>Adresse</h4>
+            <p>Kaiserstraße 10<br>6900 Bregenz, Österreich</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <h4>Telefon</h4>
+            <p>+43 660 123 4567</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉</div>
+          <div class="contact-detail-text">
+            <h4>E-Mail</h4>
+            <p>hello@melisnails.at</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div class="contact-detail-text">
+            <h4>Öffnungszeiten</h4>
+            <p>Mo — Fr: 09:00 — 18:00<br>Sa: 09:00 — 14:00<br>So: Geschlossen</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <input type="text" placeholder="Dein Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="Deine E-Mail" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="Deine Telefonnummer">
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Deine Nachricht — z.B. Wunschtermin, gewünschte Behandlung..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <span>Nachricht senden</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">Melis <span>Nails</span></div>
+    <ul class="footer-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Melis Nails — Nagelstudio Bregenz. Alle Rechte vorbehalten.</p>
+  </footer>
+
+  <script>
+    // ─── Navbar Scroll ───
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── Mobile Menu ───
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ─── Scroll Reveal ───
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // ─── Form ───
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit span');
+      btn.textContent = 'Gesendet ✓';
+      setTimeout(() => {
+        btn.textContent = 'Nachricht senden';
+        e.target.reset();
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>
